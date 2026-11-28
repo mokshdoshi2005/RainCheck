@@ -1,0 +1,111 @@
+/* Guest-page look: a stack of party flyers. Loaded only by index.html.
+   Change the colours here; ticket colours stay in themes.css. */
+body.invite {
+  --ink: #17123a; --paper: #fffaf0;
+  --c1: #ffe45c; --c2: #ff9ecb; --c3: #8ff0c8; --c4: #c3b5ff;
+  --display: 'Bricolage Grotesque', 'Trebuchet MS', system-ui, sans-serif;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  overflow-x: clip;
+}
+.invite #app { overflow-x: clip; }
+body.invite[data-theme="midnight"] { --page-bg: #1c1866; --bg-line: rgb(195 181 255 / .28); }
+body.invite[data-theme="sunset"] { --page-bg: #571440; --bg-line: rgb(255 180 140 / .28); --c1: #ffd166; --c2: #ff9f85; --c3: #ffc2d4; --c4: #f6e7bd; }
+body.invite[data-theme="paper"] { --page-bg: #e9f0ff; --bg-line: rgb(50 70 160 / .22); }
+.invite h1, .invite h2, .invite h3 { font-family: var(--display); font-weight: 800; text-wrap: balance; overflow-wrap: anywhere; }
+.invite button, .invite .button, .invite input { min-height: 48px; font-size: 1rem; border: 2px solid var(--ink); border-radius: 14px; }
+.invite button, .invite .button { background: var(--paper); color: var(--ink); font-weight: 700; box-shadow: 0 4px 0 var(--ink); transition: transform .12s, box-shadow .12s; }
+.invite button:not(:disabled):active { transform: translateY(4px); box-shadow: 0 0 0 var(--ink); }
+.invite button.primary { background: var(--c1); color: var(--ink); border-color: var(--ink); }
+.invite input { background: #fff; color: var(--ink); }
+.invite input::placeholder { color: #66617f; font-weight: 400; }
+
+/* ---------- Unlock form ---------- */
+.door { width: min(460px, 100%); }
+.bouncy { font-size: clamp(3rem, 15vw, 5.25rem); line-height: .94; margin: 0 0 16px; letter-spacing: -.02em; }
+.word { display: inline-block; white-space: nowrap; }
+.letter { display: inline-block; animation: drop .65s cubic-bezier(.2, 1.7, .4, 1) backwards; animation-delay: calc(var(--i) * 35ms); }
+@keyframes drop { from { opacity: 0; transform: translateY(-.7em) rotate(-18deg); } }
+.lead { font-size: 1.125rem; margin: 0 0 28px; max-width: 34ch; }
+.pass { position: relative; display: grid; gap: 18px; padding: 26px 22px 28px; background: var(--c2); color: var(--ink); border: 2px solid var(--ink); border-radius: 28px; box-shadow: 8px 10px 0 rgb(0 0 0 / .35); }
+.pass::before { content: ''; justify-self: center; width: 64px; height: 12px; border-radius: 9px; background: var(--page-bg); box-shadow: inset 0 2px 0 rgb(0 0 0 / .35); } /* lanyard slot */
+.pass .field { font-weight: 700; font-size: 1rem; }
+.pass input { min-height: 58px; font-size: 1.15rem; }
+.pass input[name=code] { text-transform: uppercase; letter-spacing: .18em; font-weight: 700; }
+.pass input[name=code]::placeholder { text-transform: none; letter-spacing: normal; font-weight: 400; }
+.pass button { min-height: 60px; font-size: 1.15rem; }
+.pass .error { color: var(--ink); font-weight: 700; }
+.pass .error:not(:empty) { background: #fff; border: 2px solid var(--ink); border-radius: 12px; padding: 10px 12px; }
+.pass .error:empty { display: none; }
+.shake { animation: shake .4s; }
+@keyframes shake { 20%, 60% { transform: translateX(-9px); } 40%, 80% { transform: translateX(9px); } }
+
+/* ---------- First screen ---------- */
+.hero { flex-direction: column; justify-content: space-between; align-items: center; }
+.greeting { display: grid; justify-items: center; gap: 10px; padding: 70px 16px 8px; }
+.greeting h1 { font-size: clamp(2.6rem, 12vw, 5rem); line-height: 1; margin: 0; }
+.sticker { margin: 0; padding: 6px 18px; background: var(--c3); color: var(--ink); border: 2px solid var(--ink); border-radius: 99px; font-weight: 700; transform: rotate(-3deg); box-shadow: 0 4px 0 rgb(0 0 0 / .3); }
+.hero-actions { gap: 8px; width: min(480px, 100%); }
+.hero-actions p { margin: 0; font-weight: 500; }
+#rsvp .row { flex-wrap: nowrap; align-items: stretch; margin-top: 10px; }
+#rsvp button { flex: 1; min-height: 58px; }
+#rsvp button:first-child { flex: 2; background: var(--c1); }
+#rsvp button[aria-pressed=true] { background: var(--c3); }
+#rsvp button[aria-pressed=true]::before { content: '✓ '; }
+.invite .scroll-hint { color: inherit; font-weight: 700; padding: 8px; }
+.invite .tilt-button { left: auto; right: 12px; transform: none; min-height: 44px; }
+.invite.unlocked .tilt-button:disabled { font-size: .75rem; max-width: 240px; }
+
+/* ---------- Ribbon ---------- */
+.ribbon { overflow: hidden; margin: 28px -12px 0; padding: 12px 0; background: var(--c1); color: var(--ink); border-block: 2px solid var(--ink); transform: rotate(-2deg); font: 800 1.5rem var(--display); white-space: pre; }
+#ribbon { display: flex; width: max-content; animation: slide 40s linear infinite; }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* ---------- Flyer blocks ---------- */
+.invite #details { max-width: 760px; padding-top: 80px; gap: 28px; }
+#details section { min-width: 0; padding: 28px 20px; color: var(--ink); border: 2px solid var(--ink); border-radius: 28px; box-shadow: 7px 8px 0 rgb(0 0 0 / .28);
+  --ticket-text: var(--ink); --ticket-divider: rgb(23 18 58 / .25); }
+#details h2 { font-size: clamp(2rem, 8vw, 3rem); line-height: 1; margin-bottom: 20px; }
+#details h3 { font-size: 1.35rem; margin-top: 24px; }
+#details a:not(.button) { color: var(--ink); font-weight: 700; }
+.block-about { background: var(--c1); }
+.block-crew { background: var(--paper); border-radius: 8px 48px !important; }
+.block-plan { background: var(--c3); }
+.block-polls { background: var(--c4); border-radius: 48px 8px !important; }
+.block-shop { background: var(--c2); }
+.datestamp { float: right; display: grid; justify-items: center; margin: 0 0 12px 14px; padding: 10px 16px; background: var(--paper); border: 2px solid var(--ink); border-radius: 18px; transform: rotate(4deg); font-weight: 700; }
+.datestamp b { font: 800 3.6rem/1 var(--display); }
+.block-about dl { display: block; }
+.block-about dl div { margin-bottom: 14px; }
+.block-about dt { opacity: 1; font-size: .9rem; }
+.block-about dd { font: 800 1.25rem/1.3 var(--display); }
+.block-about .pre { clear: both; }
+.block-crew li { justify-content: flex-start; }
+.who { flex: 1; min-width: 0; font-weight: 500; }
+.avatar { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 2px solid var(--ink); border-radius: 50%; font-weight: 700; }
+.invite .badge { border-width: 2px; font-weight: 700; }
+.invite .badge.yes { background: var(--c3); color: var(--ink); }
+.invite .badge.no { opacity: 1; border-style: dashed; }
+.plan-agenda li { position: relative; padding-left: 28px !important; border: 0 !important; }
+.plan-agenda li::before { content: ''; position: absolute; left: 4px; top: 0; bottom: 0; border-left: 3px solid var(--ink); }
+.plan-agenda li::after { content: ''; position: absolute; left: -1px; top: calc(50% - 7px); width: 13px; height: 13px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); }
+.plan-task li, .plan-activity li { margin-bottom: 10px; padding: 12px 14px !important; background: var(--paper); border: 2px solid var(--ink) !important; border-radius: 14px; }
+.invite button.option { align-items: center; margin-top: 12px; background: linear-gradient(90deg, var(--c1) var(--share), var(--paper) var(--share)); }
+.invite button.option[aria-pressed=true] { border-width: 4px; }
+.invite button.option:disabled { opacity: .75; }
+.invite .card { background: var(--paper); border: 2px solid var(--ink); border-radius: 20px; }
+.invite .card > strong, .invite .card .row > strong { font: 800 1.25rem var(--display); }
+.invite .card .row { margin-top: 12px; }
+.stepper { display: flex; align-items: center; gap: 6px; }
+.invite .stepper button { width: 48px; padding: 0; font-size: 1.4rem; }
+.invite .stepper input { width: 64px; text-align: center; }
+.invite button.link { justify-self: center; color: var(--ticket-text); box-shadow: none; background: none; border: 0; }
+
+/* ---------- Celebration ---------- */
+.confetti { position: fixed; inset: 0; z-index: 30; overflow: hidden; pointer-events: none; }
+.confetti i { position: absolute; top: -20px; width: 10px; height: 16px; border-radius: 2px; animation: fall linear both; }
+@keyframes fall { to { transform: translate(var(--drift), 108vh) rotate(var(--spin)); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .letter, #ribbon, .shake { animation: none; }
+  .invite button { transition: none; }
+}
