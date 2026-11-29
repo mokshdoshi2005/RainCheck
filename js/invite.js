@@ -111,7 +111,8 @@
         h('div', { class: 'hero-actions' }, h('div', { id: 'rsvp' }),
           h('a', { href: '#details', class: 'scroll-hint', onclick: (e) => { e.preventDefault(); document.getElementById('details').scrollIntoView({ behavior: 'smooth' }); } }, 'Party details ↓'))),
       h('div', { class: 'ribbon', 'aria-hidden': 'true' }, h('div', { id: 'ribbon' })),
-      h('main', { id: 'details' }));
+      h('main', { id: 'details' }),
+      h('nav', { id: 'jump', class: 'jump', 'aria-label': 'Jump to section' }));
     update();
     scrollTo(0, 0);
     placeDock();
@@ -164,6 +165,11 @@
     } else {
       details.replaceChildren(...[aboutSection(), guestsSection(), planSection(), pollsSection(), shopSection(),
         h('button', { class: 'link', onclick: signOut }, 'Not you? Sign out')].filter(Boolean));
+      const names = { about: 'Details', crew: 'Guests', plan: 'Plan', polls: 'Polls', shop: 'Shop' };
+      document.getElementById('jump').replaceChildren(...[...details.querySelectorAll('section')].map((s) => h('button', {
+        type: 'button',
+        onclick: () => s.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth' }),
+      }, names[s.className.replace('block-', '')])));
     }
   }
 

@@ -40,3 +40,8 @@ function field(label, name, props = {}) {
   if (options && rest.value !== undefined) input.value = rest.value;
   return h('label', { class: 'field' }, h('span', {}, label), input);
 }
+
+// "Random" theme: one new base hue per page load; themes.css derives the rest from it.
+document.documentElement.style.setProperty('--h', Math.floor(Math.random() * 360));
+// iOS only shows :active (press feedback) when a touch listener exists.
+document.addEventListener('touchstart', () => {}, { passive: true });

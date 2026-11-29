@@ -42,20 +42,21 @@
   const formData = (form) => Object.fromEntries(new FormData(form));
   const submit = (fn) => async (e) => { e.preventDefault(); const form = e.target; if (await fn(formData(form), form)) form.reset(); };
   const remove = (kind, id, what) => h('button', {
+    class: 'danger',
     onclick: () => confirm(`Delete ${what}? This cannot be undone.`) && act('host_delete', { p_kind: kind, p_id: id }, 'Deleted'),
   }, 'Delete');
 
   function render() {
     const view = { Invitation: invitationTab, Guests: guestsTab, 'Agenda & tasks': planTab, Polls: pollsTab, Shop: shopTab }[tab];
     app.replaceChildren(h('div', { class: 'admin-wrap' },
-      h('div', { class: 'row between' }, h('h1', {}, 'Host panel'),
+      h('header', { class: 'bar' }, h('h1', {}, 'Host panel'),
         h('div', { class: 'row' },
           h('button', { onclick: () => act('host_load', {}, 'Refreshed') }, 'Refresh'),
           h('button', { onclick: () => { api.signOut(); showLogin(); } }, 'Sign out'))),
       h('nav', { class: 'tabs', role: 'tablist' }, TABS.map((t) => h('button', {
         role: 'tab', 'aria-selected': String(t === tab), onclick: () => { tab = t; render(); },
       }, t))),
-      h('main', { class: 'panel' }, view())));
+      h('main', { class: 'content' }, view())));
   }
 
   /* ---------- 1. Create invitation ---------- */
@@ -95,7 +96,7 @@
         text('Starts', 'starts_at', { type: 'datetime-local' }), text('RSVP deadline', 'rsvp_by', { type: 'datetime-local' }),
         text('Venue', 'venue'), text('Address', 'address'),
         text('Map link (https://)', 'map_url', { maxLength: 500 }), text('Dress code', 'dress_code'),
-        field('Ticket theme', 'theme', { tag: 'select', value: e.theme, options: [['midnight', 'Midnight'], ['sunset', 'Sunset'], ['paper', 'Paper']] }),
+        field('Ticket theme', 'theme', { tag: 'select', value: e.theme, options: [['midnight', 'Midnight'], ['sunset', 'Sunset'], ['paper', 'Paper'], ['random', 'Random (new colours on each load)']] }),
         text('Your UPI ID (for shop payments)', 'upi_id'), text('UPI payee name', 'payee_name'),
         h('div', { class: 'wide' }, field('Other details', 'details', { tag: 'textarea', rows: 5, value: e.details, maxLength: 3000 })),
         h('label', { class: 'check wide' }, published, 'Published: invited guests can open it'),
@@ -109,7 +110,8 @@
     const count = (s) => data.guests.filter((g) => g.status === s).length;
     return [h('h2', {}, 'Guest list'),
       !data.event.published && h('p', { class: 'error' }, 'Not published yet. Guests can’t open it until you publish on the Invitation tab.'),
-      h('p', {}, `${count('yes')} going · ${count('no')} not going · ${count('pending')} waiting`),
+      h('dl', { class: 'stats' }, [['yes', 'Going'], ['no', 'Not going'], ['pending', 'Waiting']].map(([key, label]) =>
+        h('div', {}, h('dt', {}, label), h('dd', {}, String(count(key)))))),
       h('div', { class: 'row' }, h('input', { readOnly: true, value: inviteLink, 'aria-label': 'Invite link' }),
         h('button', { onclick: () => copy(inviteLink) }, 'Copy link'),
         navigator.share && h('button', { onclick: () => navigator.share({ title: data.event.title, url: inviteLink }).catch(() => {}) }, 'Share')),

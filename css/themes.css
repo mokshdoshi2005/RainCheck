@@ -36,3 +36,16 @@ body[data-theme="paper"], .ticket[data-theme="paper"] {
   --ticket-holo-idle: .4;
   --ticket-holo-opacity: .45;
 }
+
+/* Random: each hue is the previous one + the golden angle (360 / phi^2 = 137.508deg).
+   Lightness is fixed per role, so any starting hue keeps text readable. */
+body[data-theme="random"], .ticket[data-theme="random"] {
+  --h1: calc(var(--h, 250) + 137.508);
+  --h2: calc(var(--h, 250) + 275.016);
+  --h3: calc(var(--h, 250) + 412.524);
+  --h4: calc(var(--h, 250) + 550.032);
+  --page-bg: oklch(.27 .08 var(--h, 250));
+  --bg-line: oklch(.8 .1 var(--h1) / .28);
+  --ticket-bg: radial-gradient(ellipse at 25% 10%, oklch(.46 .13 var(--h1)), oklch(.23 .07 var(--h, 250)) 75%);
+  --ticket-accent: oklch(.9 .11 var(--h2));
+}

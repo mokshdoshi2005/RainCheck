@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>rainCheck</title>
+  <defs>
+    <!-- anodised tube: lit from the top left -->
+    <linearGradient id="body" x1="14" y1="8" x2="52" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#a996ff"/>
+      <stop offset=".45" stop-color="#6247e8"/>
+      <stop offset="1" stop-color="#4731b0"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="22" y1="46" x2="52" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e8247f"/>
+      <stop offset="1" stop-color="#ff74b8"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- raindrop loop, left open where the check passes through -->
+    <path stroke="url(#body)" stroke-width="9" d="M43.500 18.500C40 14.200 36.200 10.200 32 5.500C21.500 17 11 28.500 11 39A21 20 0 0 0 52.800 42"/>
+    <!-- machined highlight -->
+    <path stroke="#fff" stroke-opacity=".55" stroke-width="1.4" d="M29.500 11.500C21.500 20.500 12.500 30.500 12.500 39"/>
+    <path stroke="url(#accent)" stroke-width="8.500" d="M23 38.500L31.500 47L56 23"/>
+  </g>
+</svg>
