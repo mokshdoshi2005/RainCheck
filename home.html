@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>rainCheck</title>
+<meta name="claude:search" content="Landing page for rainCheck, a self-hosted party invitation site. The hero is a working demo: type a guest name and code to unlock a holographic ticket that tilts with the pointer. Cobalt blue and ice-white ticket-stock design with perforated section edges, a run-of-show feature list, a host dashboard mockup, an about section and a ticket-stub call to action.">
+<meta name="description" content="rainCheck: invitations your friends unlock with their name. RSVP, plans, polls and a pay-the-host shop in one link. Self-hosted and free.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Committed single-theme world: cobalt night outside, ice ticket stock inside. Perforations mark where sections tear apart. */
+:root{
+  --cobalt:#1c34f0; --deep:#0a1170; --ice:#eef1ff; --ink:#0a0f3a; --ink-2:#47508f; --stamp:#ffd23f;
+  --line:rgb(10 15 58/.16);
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif; --body:"Hanken Grotesk",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--ice);color:var(--ink);font:1.0625rem/1.6 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.01em;line-height:.9;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--stamp);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1160px,100% - 32px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:6px;font:700 1rem var(--body);text-decoration:none;border:2px solid currentColor;background:none;color:inherit;cursor:pointer;transition:transform .15s,background .15s,color .15s}
+.btn:active{transform:translateY(1px)}
+.btn.stamp{background:var(--stamp);color:var(--ink);border-color:var(--stamp)}
+.btn.stamp:hover{background:#fff;border-color:#fff}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:var(--cobalt);color:var(--ice)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+.logo{display:flex;align-items:center;gap:10px;font:900 1.7rem var(--display);text-decoration:none;letter-spacing:0}
+.logo img{width:26px;height:26px;filter:brightness(0) invert(1)}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-weight:500}
+.nav ul a{text-decoration:none;opacity:.85}.nav ul a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
+.nav .btn{min-height:40px;padding:0 18px}
+@media(max-width:760px){.nav ul{display:none}}
+</style>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#top"><img src="favicon.svg" alt="">rainCheck</a>
+  <ul><li><a href="#how">How it works</a></li><li><a href="#features">Features</a></li><li><a href="#host">For hosts</a></li><li><a href="#about">About</a></li></ul>
+  <a class="btn stamp" href="#start">Host a party</a>
+</div></header>
+
+<style>
+.hero{background:var(--cobalt);color:var(--ice);padding:56px 0 120px;position:relative;overflow:clip}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 78% 40%,rgb(120 150 255/.55),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(4rem,11.5vw,9.5rem);line-height:.82;font-weight:900}
+.hero .lede{max-width:30rem;margin:28px 0 32px;font-size:1.25rem;color:#d7defd}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.hero .fine{margin-top:22px;color:#b9c4fb;font-size:.95rem}
+/* the ticket */
+.stage{perspective:1200px;display:grid;justify-items:center;gap:16px}
+.ticket{position:relative;width:min(100%,380px);color:var(--ink);transform-style:preserve-3d;transition:transform .18s ease-out;filter:drop-shadow(0 40px 40px rgb(5 8 70/.5))}
+.tk-face{position:relative;border-radius:18px;overflow:hidden;background:linear-gradient(150deg,#fbfcff,#dfe6ff 55%,#e6fff4)}
+.tk-face::before{content:"";position:absolute;inset:-50%;background:conic-gradient(from calc(var(--a,0)*1deg),#ff6ec7,#7873ff,#34e0c4,#ffe27a,#ff6ec7);mix-blend-mode:color-dodge;opacity:.5;pointer-events:none}
+.tk-face>*{position:relative;z-index:1}
+.notch{position:absolute;z-index:2;width:28px;height:28px;border-radius:50%;background:var(--cobalt);top:-14px}
+.notch.l{left:-14px}.notch.r{right:-14px}
+.tk-main{padding:26px 26px 0;display:flex;flex-direction:column;gap:14px}
+.tk-meta{display:flex;justify-content:space-between;font-weight:700;font-size:.85rem}
+.tk-title{font:900 4.2rem/.84 var(--display);transition:filter .6s,opacity .6s}
+.tk-info{display:grid;gap:2px;font-weight:500;transition:filter .6s,opacity .6s}
+.locked .tk-title,.locked .tk-info{filter:blur(9px);opacity:.55;user-select:none}
+.tk-form{display:grid;gap:10px;padding:6px 0 22px}
+.tk-form label{display:grid;gap:4px;font-weight:700;font-size:.85rem}
+.tk-form input{min-height:46px;border:2px solid var(--ink);border-radius:6px;background:rgb(255 255 255/.8);padding:0 12px;font:500 1rem var(--body);color:var(--ink);width:100%}
+.tk-form .btn{background:var(--ink);color:var(--ice);border-color:var(--ink)}
+.tk-form .btn:hover{background:var(--cobalt);border-color:var(--cobalt)}
+.err{min-height:1.4em;color:#b00020;font-weight:700;font-size:.9rem}
+.tk-rsvp{display:none;grid-template-columns:1fr 1fr;gap:8px;padding:6px 0 22px}
+.tk-rsvp button{min-height:46px;border-radius:6px;border:2px solid var(--ink);background:none;color:var(--ink);font:700 1rem var(--body);cursor:pointer}
+.tk-rsvp button[aria-pressed=true]{background:var(--ink);color:var(--ice)}
+.open .tk-form{display:none}.open .tk-rsvp{display:grid}
+.tk-stub{position:relative;border-top:2px dashed rgb(10 15 58/.28);padding:18px 26px 22px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.tk-stub b{font:800 1.5rem/1 var(--display)}
+.tk-stub small{display:block;font-weight:500;color:var(--ink-2)}
+.bars{height:46px;width:150px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 6px,transparent 6px 10px,var(--ink) 10px 13px,transparent 13px 15px)}
+.hint{color:#c9d3ff;font-size:.9rem;text-align:center;min-height:1.4em}
+.hint kbd{font:700 .85rem var(--body);background:rgb(255 255 255/.16);border-radius:4px;padding:1px 6px}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero{padding-bottom:96px}}
+</style>
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Your name is the ticket.</h1>
+    <p class="lede">Send one link. Each friend unlocks it with their full name and a private code, answers yes or no, then sees who’s coming, what to bring and what’s for sale.</p>
+    <div class="cta"><a class="btn stamp" href="#start">Set up your party</a><a class="btn" href="#how">See how guests get in</a></div>
+    <p class="fine">Free, open source, on your own Supabase. No ads and no guest accounts.</p>
+  </div>
+  <div class="stage">
+    <div class="ticket locked" id="tk">
+      <div class="tk-face">
+        <div class="tk-main">
+          <div class="tk-meta"><span>Rooftop, Bandra</span><span>No. 014</span></div>
+          <div class="tk-title">Mira’s<br>30th</div>
+          <div class="tk-info"><span>Saturday 18 January, 8 PM</span><span>Dress code: something shiny</span></div>
+          <form class="tk-form" id="demo" autocomplete="off">
+            <label for="d-name">Full name<input id="d-name" name="name" required></label>
+            <label for="d-code">Invite code<input id="d-code" name="code" required spellcheck="false"></label>
+            <button class="btn">Unlock invitation</button>
+            <p class="err" id="err" role="alert"></p>
+          </form>
+          <div class="tk-rsvp" role="group" aria-label="RSVP">
+            <button type="button" aria-pressed="false" data-s="yes">I’m in</button>
+            <button type="button" aria-pressed="false" data-s="no">Can’t make it</button>
+          </div>
+        </div>
+        <div class="tk-stub"><span class="notch l"></span><span class="notch r"></span><div><b id="count">12 going</b><small>3 still deciding</small></div><div class="bars" aria-hidden="true"></div></div>
+      </div>
+    </div>
+    <p class="hint" id="hint">Try it. Name <kbd>Asha Sen</kbd> and code <kbd>RAIN2026</kbd></p>
+  </div>
+</div></section>
+
+<style>
+.perf{height:0;border-top:3px dashed var(--ink);opacity:.35;margin:0}
+.how{padding:104px 0}
+.how h2,.feat h2,.about h2{font-size:clamp(3rem,7vw,6rem);max-width:12ch}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);margin-top:64px;border-top:2px solid var(--ink)}
+.stop{padding:28px 28px 8px 0}
+.stop+.stop{padding-left:28px;border-left:1px solid var(--line)}
+.stop .n{font:900 6rem/.8 var(--display);color:var(--cobalt)}
+.stop h3{font-size:2rem;margin:18px 0 10px}
+.stop p{color:var(--ink-2);max-width:26ch}
+@media(max-width:760px){.timeline{grid-template-columns:1fr}.stop,.stop+.stop{padding:24px 0;border-left:0;border-bottom:1px solid var(--line)}.stop .n{font-size:4.5rem}}
+</style>
+<section class="how" id="how"><div class="wrap">
+  <h2>Three doors between a guest and your party.</h2>
+  <div class="timeline">
+    <div class="stop"><div class="n" aria-hidden="true">1</div><h3>Say who they are</h3><p>Guests type their full name and the code you gave them. Wrong tries lock out after five.</p></div>
+    <div class="stop"><div class="n" aria-hidden="true">2</div><h3>Flip the ticket</h3><p>Date, venue, dress code and a map open up. One tap sends a yes or a no.</p></div>
+    <div class="stop"><div class="n" aria-hidden="true">3</div><h3>Scroll the night</h3><p>See who’s coming, claim a task, vote in polls and order from the shop.</p></div>
+  </div>
+</div></section>
+<hr class="perf" style="max-width:1160px;margin-inline:auto;width:calc(100% - 32px)">
+
+<style>
+.feat{padding:104px 0}
+.rows{margin:56px 0 0;padding:0;list-style:none}
+.rows li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center;padding:28px 0;border-bottom:1px solid var(--line)}
+.rows h3{font-size:clamp(2.2rem,4vw,3.4rem)}
+.rows p{color:var(--ink-2);max-width:34ch}
+.mini{justify-self:end;width:100%;max-width:240px;font-weight:600;font-size:.95rem}
+.mini div{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border:2px solid var(--ink);border-radius:6px;margin-top:6px;background:#fff}
+.mini div:first-child{margin-top:0}
+.mini .bar{position:relative;overflow:hidden}
+.mini .bar::before{content:"";position:absolute;inset:0;width:var(--w);background:var(--stamp);z-index:0}
+.mini .bar span{position:relative;z-index:1}
+.mini .ok{background:var(--ink);color:var(--ice)}
+.mini .big{font:900 2.8rem/1 var(--display);border:0;background:none;padding:0;justify-content:flex-end}
+@media(max-width:860px){.rows li{grid-template-columns:1fr;gap:12px}.mini{justify-self:start}}
+</style>
+<section class="feat" id="features"><div class="wrap">
+  <h2>The whole run of show, in one invite.</h2>
+  <ul class="rows">
+    <li><h3>Name and code entry</h3><p>Personal codes you can reset any time. A reset signs that guest out everywhere.</p><div class="mini"><div>Asha Sen</div><div class="ok"><span>Code matched</span><span aria-hidden="true">✓</span></div></div></li>
+    <li><h3>RSVP</h3><p>Yes or no until you close RSVPs. Declining frees their tasks and cancels unpaid orders.</p><div class="mini"><div class="ok"><span>Going</span><span>15</span></div><div><span>Not going</span><span>4</span></div><div><span>Waiting</span><span>6</span></div></div></li>
+    <li><h3>Agenda and tasks</h3><p>Post the schedule. Guests claim jobs like ice, speakers and the cake.</p><div class="mini"><div><span>8:00 Doors</span></div><div><span>Ice</span><span>Dev</span></div></div></li>
+    <li><h3>Polls</h3><p>Guests see results after they vote. Close a poll when you have your answer.</p><div class="mini"><div class="bar" style="--w:68%"><span>Margherita</span><span>68%</span></div><div class="bar" style="--w:24%"><span>Pepperoni</span><span>24%</span></div></div></li>
+    <li><h3>Pay-the-host shop</h3><p>List drinks, merch or a cab split. Guests order and pay by UPI. You confirm each payment.</p><div class="mini"><div class="big">₹250</div></div></li>
+    <li><h3>Many events</h3><p>Each party gets its own link, guest list, plan and shop under one host login.</p><div class="mini"><div><span>Mira’s 30th</span><span>Live</span></div><div><span>Diwali dinner</span><span>Live</span></div></div></li>
+  </ul>
+</div></section>
+
+<style>
+.host{background:var(--deep);color:var(--ice);padding:104px 0;position:relative}
+.host .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+.host h2{font-size:clamp(3rem,6vw,5.2rem)}
+.host p{margin:24px 0 32px;color:#bcc6fb;font-size:1.15rem;max-width:30rem}
+.win{background:#fff;color:var(--ink);border-radius:12px;overflow:hidden;box-shadow:0 40px 70px -30px #000;display:grid;grid-template-columns:150px minmax(0,1fr);font-size:.92rem}
+.win aside{background:#e3e8ff;padding:16px 12px;display:grid;gap:4px;align-content:start;font-weight:500}
+.win aside b{font:900 1.5rem var(--display);padding:0 8px 10px}
+.win aside span{padding:8px 10px;border-radius:6px;color:var(--ink-2)}
+.win aside .on{background:var(--ink);color:var(--ice);font-weight:700}
+.win section{padding:20px;display:grid;gap:10px}
+.win h4{margin:0;font:800 1.6rem var(--display)}
+.ev{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 14px;border:2px solid var(--ink);border-radius:6px;align-items:center}
+.ev span{color:var(--ink-2);font-size:.82rem}
+.ev em{font-style:normal;font-weight:700;font-size:.8rem;border-radius:4px;padding:3px 10px;background:var(--stamp);grid-row:span 2}
+.ev em.d{background:#e3e8ff}
+.ev.new{border-style:dashed;color:var(--cobalt);font-weight:700;grid-template-columns:1fr;text-align:center}
+@media(max-width:900px){.host .wrap{grid-template-columns:1fr}.win{grid-template-columns:1fr}.win aside{display:none}}
+</style>
+<section class="host" id="host"><div class="wrap">
+  <div><h2>One panel. Every party.</h2><p>Switch events, copy each event’s own guest link and watch RSVPs, votes and orders arrive. Works as well on your phone as on a laptop.</p><a class="btn stamp" href="#start">Open the host panel</a></div>
+  <div class="win" role="img" aria-label="Host panel showing three events: two live and one draft">
+    <aside><b>rainCheck</b><span class="on">Events</span><span>Guests</span><span>Plan</span><span>Polls</span><span>Shop</span></aside>
+    <section><h4>Your events</h4>
+      <div class="ev"><strong>Mira’s 30th</strong><em>Live</em><span>Sat 18 Jan, 15 going</span></div>
+      <div class="ev"><strong>Diwali dinner</strong><em>Live</em><span>Sun 2 Nov, 22 going</span></div>
+      <div class="ev"><strong>Book club brunch</strong><em class="d">Draft</em><span>Not published yet</span></div>
+      <div class="ev new">New event</div>
+    </section>
+  </div>
+</div></section>
+
+<style>
+.about{padding:104px 0}
+.about .grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:56px;align-items:start}
+.about .big{font:700 clamp(1.9rem,3.4vw,2.8rem)/1.08 var(--display);letter-spacing:0}
+.about .grid p.small{margin-top:24px;color:var(--ink-2);max-width:34rem}
+.facts{margin:0;padding:0;list-style:none;border-top:2px solid var(--ink)}
+.facts li{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.facts b{font:800 1.5rem/1.1 var(--display)}
+.facts span{color:var(--ink-2)}
+@media(max-width:860px){.about .grid{grid-template-columns:1fr;gap:32px}.facts li{grid-template-columns:1fr;gap:4px}}
+</style>
+<section class="about" id="about"><div class="wrap">
+  <h2>Made for hosts who hate chasing replies.</h2>
+  <div class="grid">
+    <div>
+      <p class="big">Group chats bury the details. Event apps make your guests sign up. rainCheck does neither.</p>
+      <p class="small">It began as one ticket that tilted with your hand and grew into the invite we wished friends would send. It is a small static site and a database you own, so there is no account wall for guests and no platform holding your guest list.</p>
+    </div>
+    <ul class="facts">
+      <li><b>You own the data</b><span>It runs in your Supabase project. Export or delete anything, any time.</span></li>
+      <li><b>Locked by default</b><span>Browsers never read tables. Every action runs through checked server functions, and guest sessions are stored hashed.</span></li>
+      <li><b>Light</b><span>Plain HTML, CSS and JavaScript on any static host. No build step.</span></li>
+      <li><b>Phone ready</b><span>The ticket tilts with the device, and every screen respects reduced motion.</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<style>
+.start{background:var(--cobalt);color:var(--ice);padding:96px 0 64px}
+.stub{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;background:var(--ice);color:var(--ink);border-radius:18px;padding:48px;position:relative}
+.stub::before,.stub::after{content:"";position:absolute;width:36px;height:36px;border-radius:50%;background:var(--cobalt);top:50%;translate:0 -50%}
+.stub::before{left:-18px}.stub::after{right:-18px}
+.stub h2{font-size:clamp(3rem,7vw,6rem);max-width:10ch}
+.stub p{margin:20px 0 0;color:var(--ink-2);max-width:30rem;font-size:1.1rem}
+.stub .side{display:grid;gap:14px;justify-items:start;border-left:3px dashed var(--line);padding-left:40px}
+.code{font:500 .9rem ui-monospace,SFMono-Regular,Menlo,monospace;background:#fff;border:2px solid var(--ink);border-radius:6px;padding:10px 14px;max-width:100%;overflow-x:auto;white-space:nowrap}
+.stub .btn{background:var(--ink);color:var(--ice);border-color:var(--ink)}
+.stub .btn:hover{background:var(--cobalt);border-color:var(--cobalt)}
+footer{background:var(--cobalt);color:#c9d3ff;padding:0 0 32px;font-size:.95rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:860px){.stub{grid-template-columns:1fr;padding:36px 24px}.stub .side{border-left:0;padding-left:0;border-top:3px dashed var(--line);padding-top:24px}.stub::before,.stub::after{display:none}}
+</style>
+<section class="start" id="start"><div class="wrap"><div class="stub">
+  <div><h2>Send your first invite tonight.</h2><p>Clone the project, run one SQL file in Supabase and upload the folder to any static host.</p></div>
+  <div class="side"><div class="code">git clone raincheck</div><div class="code">run supabase/schema.sql</div><a class="btn" href="README.md">Read the setup guide</a></div>
+</div></div></section>
+</main>
+<footer><div class="wrap"><span>rainCheck. Made for people who throw parties.</span><span>Self-hosted and open source</span></div></footer>
+
+<script>
+(() => {
+  const t = document.getElementById('tk'), form = document.getElementById('demo');
+  const err = document.getElementById('err'), hint = document.getElementById('hint'), count = document.getElementById('count');
+  const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let going = 12, mine = null, moved = false, n = 0;
+
+  // Ticket tilts toward the pointer; the foil hue follows the angle.
+  addEventListener('pointermove', (e) => {
+    if (reduce) return;
+    const r = t.getBoundingClientRect();
+    const px = Math.max(-1, Math.min(1, (e.clientX - r.left) / r.width * 2 - 1));
+    const py = Math.max(-1, Math.min(1, (e.clientY - r.top) / r.height * 2 - 1));
+    moved = true;
+    t.style.transform = `rotateY(${px * 14}deg) rotateX(${-py * 14}deg)`;
+    t.style.setProperty('--a', Math.round((px + py + 2) * 90));
+  }, { passive: true });
+  if (!reduce) (function idle() { if (!moved) t.style.setProperty('--a', (n += .6) % 360); requestAnimationFrame(idle); })();
+
+  // Demo credentials are public on purpose; the real site checks them on the server.
+  const key = (s) => s.trim().replace(/\s+/g, ' ').toLowerCase();
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = new FormData(form);
+    if (key(f.get('name')) === 'asha sen' && String(f.get('code')).replace(/[^a-z0-9]/gi, '').toUpperCase() === 'RAIN2026') {
+      err.textContent = '';
+      t.classList.replace('locked', 'open');
+      t.classList.add('open');
+      hint.textContent = 'Unlocked. Tap a reply to RSVP.';
+      t.querySelector('.tk-rsvp button').focus();
+    } else {
+      err.textContent = 'That name and code don’t match. Check both and try again.';
+    }
+  });
+  document.querySelectorAll('.tk-rsvp button').forEach((b) => b.addEventListener('click', () => {
+    const s = b.dataset.s;
+    if (mine === 'yes') going--;
+    mine = mine === s ? null : s;
+    if (mine === 'yes') going++;
+    document.querySelectorAll('.tk-rsvp button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.s === mine)));
+    count.textContent = `${going} going`;
+    hint.textContent = mine === 'yes' ? 'See you there, Asha.' : mine === 'no' ? 'Noted. Your tasks are freed up.' : 'Unlocked. Tap a reply to RSVP.';
+  }));
+})();
+</script>
+</body>
+</html>
